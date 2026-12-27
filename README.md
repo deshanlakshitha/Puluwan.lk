@@ -23,9 +23,9 @@ Project Jeewanaloka · Leo Club of University of Kelaniya
 
 <img align="right" src="docs/images/mobile.png" width="180" alt="Mobile marketplace preview" />
 
-**Buyers** can browse without signing in, choose a town, save favourites and compare nearby offers. Confirm a purchase or completed job to unlock a review.
+**Buyers** can search 14 categories, narrow results by price, pickup or delivery, and save favourites without signing in. Confirm a purchase or completed job to unlock a review.
 
-**Product providers** can preview listings, manage availability and reserve stock when accepting an order. Both parties use the same reference until receipt.
+**Product providers** can use **List for free** to publish in a category and optional subcategory. Manage availability and reserve stock when accepting an order. Both parties use the same reference until receipt.
 
 **Service providers** can record the agreed scope after a call, mark work finished and request permission to show completed work in their portfolio.
 

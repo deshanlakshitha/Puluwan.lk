@@ -4,7 +4,7 @@
 
 Guests can open offers. Register presents Buyer and Provider, then separates sellers from service providers. The first listing form collects the relevant setup details. Sign-in resumes the buyer’s open offer or routes to the correct dashboard. A buyer visiting /provider sees an access message. The API checks permissions separately.
 
-Search supports 15 pilot towns. The browser discards device coordinates after choosing a town. Buyers can broaden an empty result to other towns, then change the selection before requesting an out-of-area service or delivery.
+Search supports 15 towns and 14 categories. Choose View all to find a subcategory. Filter by price, pickup, delivery or quote. Broaden an empty result to other towns. Change towns before requesting delivery or service outside the current area.
 
 ## Product orders, R06–R07
 

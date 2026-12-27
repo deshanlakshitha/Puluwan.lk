@@ -2,10 +2,7 @@
 
 ## Initial local pilot
 
-1. Read the four-page review draft. Mapped R01â€“R14 to access, search, product, service and reputation workflows. Recorded proposed rules for owner review.
-2. Built an emerald responsive marketplace with original village artwork and nine read-only example offers. Added separate buyer and provider workspaces.
-3. Implemented persistent accounts, listings, stock reservation, job agreements, photo consent and reviews. Added controls for ownership and allowed status changes.
-4. Tested the API and browser workflows below. Generated the editable guide and reusable agent prompt. Prepared GitHub checks. The website runs locally.
+The pilot implements R01–R14 with separate workspaces, stock reservations, service agreements, photo consent and reviews. The public repository deshanlakshitha/Puluwan.lk includes previews and automated checks. The website runs locally.
 
 ## Checks completed locally
 
@@ -19,8 +16,6 @@
 
 After each step, record what changed, the requirement IDs, tests run, remaining risks and next action. Update affected Markdown files and run npm run docs, npm run check and the relevant browser tests. Review Word edits before regenerating. Commit related files together.
 
-## Public source repository
+## Marketplace update, R01–R06 and R08
 
-Created deshanlakshitha/Puluwan.lk on GitHub. Added desktop and mobile previews, a setup guide and a diagram. The changes affect project documentation only. T01–T05 remain the regression checks. Public source access does not deploy the website.
-
-Next, review the discovery proposal in the roadmap and confirm the pilot rules. The app remains deferred.
+Added live search, category browsing, mobile shortcuts, List for free and filters. Tested subcategory validation, coverage, quotes and price limits. Chrome covered publishing, finding a listing and both transaction flows. Next, test with local users and confirm the pilot rules. The app remains deferred.

@@ -24,8 +24,44 @@ export const categories = [
   "Garden",
   "Electrical",
   "Crafts",
+  "Electronics",
+  "Vehicles",
+  "Property",
+  "Education",
+  "Beauty",
   "Other",
 ];
+export const groups = {
+  "Fresh produce": ["Vegetables", "Fruit", "Herbs"],
+  "Home repairs": ["Plumbing", "Painting", "Carpentry"],
+  "Food & drinks": ["Cakes", "Meals", "Drinks"],
+  Furniture: ["Chairs", "Tables", "Beds"],
+  Fashion: ["Clothing", "Tailoring", "Footwear"],
+  Garden: ["Plants", "Tools", "Landscaping"],
+  Electrical: ["Wiring", "Appliance repairs", "Lighting"],
+  Crafts: ["Bags", "Pottery", "Decor"],
+  Electronics: ["Phones", "Computers", "Audio"],
+  Vehicles: ["Cars", "Motorcycles", "Parts"],
+  Property: ["Houses", "Apartments", "Land"],
+  Education: ["Tutoring", "Books", "Courses"],
+  Beauty: ["Hair care", "Makeup", "Skincare"],
+  Other: [],
+};
+export function matchesFilters(x, { min, max, method, sub }, town) {
+  if (sub && x.subcategory !== sub) return false;
+  if (
+    (min || max) &&
+    (!x.price ||
+      (min && x.price < Number(min)) ||
+      (max && x.price > Number(max)))
+  )
+    return false;
+  if (method === "Pickup") return x.kind === "product" && x.pickup;
+  if (method === "Delivery")
+    return x.kind === "product" && x.delivery && x.areas.includes(town);
+  if (method === "Request a quote") return x.kind === "service" && !x.price;
+  return true;
+}
 export function distance([, a, b], [, c, d]) {
   const rad = Math.PI / 180;
   return (
@@ -48,7 +84,7 @@ export function nearby(list, town, q = "", cat = "", kind = "", wide = false) {
         x.stock > 0 &&
         (!kind || kind === x.kind) &&
         (!cat || cat === x.category) &&
-        [x.title, x.description, x.category, x.name]
+        [x.title, x.description, x.category, x.subcategory, x.name]
           .join(" ")
           .toLowerCase()
           .includes(q.trim().toLowerCase()) &&

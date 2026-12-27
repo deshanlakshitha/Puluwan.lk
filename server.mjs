@@ -1,7 +1,9 @@
 import express from "express";
+import { createServer as createHttpServer } from "node:http";
 import { mkdirSync } from "node:fs";
 import { api } from "./api.mjs";
 const app = express();
+const server = createHttpServer(app);
 mkdirSync(".local", { recursive: true });
 const built = process.argv.includes("--production");
 app.use(
@@ -22,6 +24,7 @@ if (built) {
   const vite = await createServer({
     server: {
       middlewareMode: true,
+      hmr: { server },
       fs: {
         deny: ["**/.local/**", "**/.git/**", "**/.env*", "**/*.{crt,pem}"],
       },
@@ -31,6 +34,6 @@ if (built) {
   app.use(vite.middlewares);
 }
 const port = Number(process.env.PORT || 5173);
-app.listen(port, "127.0.0.1", () =>
+server.listen(port, "127.0.0.1", () =>
   console.log("Puluwan.lk running at http://127.0.0.1:" + port),
 );

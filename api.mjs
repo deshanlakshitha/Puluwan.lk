@@ -8,7 +8,7 @@ import {
 import express from "express";
 import sharp from "sharp";
 import samples from "./sample.mjs";
-import { categories, towns } from "./src/catalog.js";
+import { categories, towns, groups } from "./src/catalog.js";
 function check(cond, msg = "Action unavailable", status = 400) {
   if (!cond) throw Object.assign(new Error(msg), { status });
 }
@@ -239,6 +239,12 @@ CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,bytes BLOB);`);
           return save("offer", prior);
         }
         check(categories.includes(b.category) && Object.hasOwn(towns, b.town));
+        check(
+          b.subcategory == null ||
+            b.subcategory === "" ||
+            groups[b.category].includes(b.subcategory),
+          "Invalid subcategory",
+        );
         const service = u.role === "service";
         const areas = service || b.delivery ? b.areas : [];
         check(
@@ -255,6 +261,7 @@ CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,bytes BLOB);`);
           title: str(b.title),
           description: str(b.description, 1200),
           category: b.category,
+          subcategory: b.subcategory || "",
           town: b.town,
           areas,
           price: num(b.price, service ? 0 : 1),
@@ -400,16 +407,14 @@ CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,bytes BLOB);`);
     res.json({});
   });
   app.use((err, req, res, next) => {
-    res
-      .status(err.status || 500)
-      .json({
-        error:
-          err.status === 413
-            ? "Photo files too large"
-            : err.status && err.status < 500
-              ? err.message
-              : "Server error",
-      });
+    res.status(err.status || 500).json({
+      error:
+        err.status === 413
+          ? "Photo files too large"
+          : err.status && err.status < 500
+            ? err.message
+            : "Server error",
+    });
   });
   return app;
 }

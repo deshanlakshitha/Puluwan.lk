@@ -1,9 +1,7 @@
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Search,
   MapPin,
-  ChevronDown,
   Store,
   Heart,
   X,
@@ -23,14 +21,31 @@ import {
   ArrowUpDown,
   Phone,
   Copy,
-  Star,
+  Car,
+  Monitor,
+  House,
+  BookOpen,
+  Sparkles,
+  Plus,
+  ChevronRight,
+  SlidersHorizontal,
+  UserRound,
+  ArrowDown,
   Menu,
   ArrowRight,
   BriefcaseBusiness,
 } from "lucide-react";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./style.css";
-import { towns, categories, distance, nearby } from "./catalog";
+import {
+  groups,
+  matchesFilters,
+  towns,
+  categories,
+  distance,
+  nearby,
+} from "./catalog";
+import { SearchBar, Directory, FilterPanel } from "./discovery";
 const names = Object.keys(towns),
   icons = [
     Carrot,
@@ -41,6 +56,11 @@ const names = Object.keys(towns),
     Leaf,
     Zap,
     Palette,
+    Monitor,
+    Car,
+    House,
+    BookOpen,
+    Sparkles,
     Ellipsis,
   ];
 const price = (x) =>
@@ -333,7 +353,8 @@ function Detail({ x, u, run, town, show, go, orders }) {
 }
 function Editor({ x = {}, u, run, close, town }) {
   const service = u.role === "service",
-    [draft, set] = state(null);
+    [draft, set] = state(null),
+    [group, G] = state(x.category || categories[0]);
   const fields = (label, key, props = {}) => (
     <Field label={label} name={key} defaultValue={x[key]} {...props} />
   );
@@ -368,7 +389,25 @@ function Editor({ x = {}, u, run, close, town }) {
         }}
       >
         {fields("Title", "title")}
-        {fields("Category", "category", { options: categories })}
+        {fields("Category", "category", {
+          options: categories,
+          onChange: (e) => G(e.target.value),
+        })}
+        {groups[group].length > 0 && (
+          <label>
+            Subcategory
+            <select
+              key={group}
+              name="subcategory"
+              defaultValue={group === x.category ? x.subcategory : ""}
+            >
+              <option value="">General</option>
+              {groups[group].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+        )}
         {fields("Description", "description", { maxLength: 1200 })}
         {fields(
           service ? "Fee in LKR (0 for quote)" : "Price in LKR",
@@ -617,6 +656,7 @@ function App() {
     [error, E] = state(""),
     [saved, H] = state(JSON.parse(localStorage.saved || "[]")),
     [likes, L] = state(false),
+    [filters, F] = state({}),
     [busy, B] = state(false);
   const x = offers.find((o) => o.id === item),
     buyer = u?.role === "buyer",
@@ -662,6 +702,8 @@ function App() {
   }
   function filter(k) {
     K(k);
+    F({});
+    S("Nearest first");
     A("");
     Q("");
     W(false);
@@ -669,22 +711,62 @@ function App() {
     go("/");
   }
   const results = nearby(offers, town, q, cat, kind, wide).filter(
-    (o) => !likes || saved.includes(o.id),
+    (o) => (!likes || saved.includes(o.id)) && matchesFilters(o, filters, town),
   );
-  if (sort === "Price: low to high") results.sort((a, b) => a.price - b.price);
+  if (sort === "Price: low to high")
+    results.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
   if (sort === "Most reviewed")
     results.sort((a, b) => b.reviews.length - a.reviews.length);
   const jump = () =>
     document.getElementById("results")?.scrollIntoView({ behavior: "smooth" });
+
+  const open = (o) => {
+    I(o.id);
+    show("detail");
+  };
+  function pick(c, sub = "") {
+    A(c);
+    Q("");
+    F({ sub });
+    W(false);
+    L(false);
+    K("");
+    close();
+    requestAnimationFrame(jump);
+  }
+  function list() {
+    if (!u) return show("provider");
+    if (buyer) return show("switch");
+    go("/provider");
+    show("edit");
+  }
+  function favorites() {
+    filter("");
+    L(!likes);
+    requestAnimationFrame(jump);
+  }
   const nav = ["", "product", "service"].map((k, i) => (
     <button
       key={k}
-      className={home && kind === k && !likes ? "active" : ""}
-      onClick={() => filter(k)}
+      aria-pressed={kind === k}
+      onClick={() => {
+        K(k);
+        F({ ...filters, method: "" });
+        close();
+      }}
     >
-      {["Explore", "Products", "Services"][i]}
+      {["All", "Products", "Services"][i]}
     </button>
   ));
+  const applied = [
+    filters.sub || cat,
+    filters.method,
+    filters.min && "From Rs. " + filters.min,
+    filters.max && "Up to Rs. " + filters.max,
+    q.trim() && "“" + q.trim() + "”",
+    wide && "All towns",
+    likes && "Saved",
+  ].filter(Boolean);
   const choice = (label, m, Icon) => (
     <button className="choice" onClick={() => show(m)}>
       <Icon />
@@ -700,12 +782,9 @@ function App() {
             <img src="/pin.svg" />
             puluwan<span>.lk</span>
           </button>
-          <nav>{nav}</nav>
+
+          {home && <SearchBar {...{ q, Q, town, show, results, open, jump }} />}
           <div className="row account">
-            <button className="portal" onClick={() => go("/provider")}>
-              <Store />
-              Provider portal
-            </button>
             {u ? (
               <>
                 <button className="primary" onClick={() => go(dash)}>
@@ -718,11 +797,15 @@ function App() {
             ) : (
               <>
                 <button onClick={() => show("login")}>Sign in</button>
-                <button className="primary" onClick={() => show("register")}>
+                <button className="register" onClick={() => show("register")}>
                   Register
                 </button>
               </>
             )}
+            <button className="primary post" onClick={list}>
+              <Plus />
+              List for free
+            </button>
             <button
               className="mobile"
               aria-label="Menu"
@@ -737,52 +820,59 @@ function App() {
         {error && !modal && <p role="alert">{error}</p>}
         {home ? (
           <>
-            <div className="hero">
-              <div>
-                <h1>
-                  Local products &amp;
-                  <br />
-                  services <em>near you.</em>
-                </h1>
-                <p>
-                  Shop local goods and hire skilled people in your community.
-                </p>
-                <form
-                  className="search"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    jump();
-                  }}
-                >
-                  <Search />
-                  <input
-                    aria-label="Search"
-                    type="search"
-                    value={q}
-                    placeholder="What are you looking for?"
-                    onChange={(e) => Q(e.target.value)}
-                  />
-                  <button type="button" onClick={() => show("town")}>
-                    <MapPin />
-                    {town}
-                    <ChevronDown size={15} />
+            <div className="welcome">
+              <div className="hero">
+                <div>
+                  <h1>
+                    Buy, sell &amp; hire
+                    <br />
+                    <em>near you.</em>
+                  </h1>
+                  <p>Find local goods and skilled people in Sri Lanka.</p>
+                  <button onClick={jump}>
+                    Explore listings <ArrowDown />
                   </button>
-                  <button className="primary">Search</button>
-                </form>
+                </div>
               </div>
+              <aside>
+                <h3>Quick actions</h3>
+                <button onClick={list}>
+                  <span>
+                    <Plus />
+                  </span>
+                  List for free
+                  <ChevronRight />
+                </button>
+                <button onClick={favorites}>
+                  <span>
+                    <Heart />
+                  </span>
+                  Saved listings {saved.length > 0 && "(" + saved.length + ")"}
+                  <ChevronRight />
+                </button>
+                <button onClick={() => (u ? go(dash) : show("login"))}>
+                  <span>
+                    <UserRound />
+                  </span>
+                  My dashboard
+                  <ChevronRight />
+                </button>
+              </aside>
+            </div>
+            <div className="categoryTitle">
+              <h2>Browse categories</h2>
+              <button onClick={() => show("directory")}>
+                View all <ArrowRight />
+              </button>
             </div>
             <div className="cats">
-              {["All categories", ...categories].map((c, i) => {
+              {["All categories", ...categories.slice(0, 9)].map((c, i) => {
                 const Icon = i ? icons[i - 1] : LayoutGrid;
                 return (
                   <button
                     key={c}
                     aria-pressed={cat === (i ? c : "")}
-                    onClick={() => {
-                      A(i ? c : "");
-                      W(false);
-                      L(false);
-                    }}
+                    onClick={() => (i ? pick(c) : show("directory"))}
                   >
                     <span>
                       <Icon />
@@ -796,22 +886,19 @@ function App() {
               <h2>
                 {likes
                   ? "Saved listings"
-                  : wide
-                    ? "All towns"
-                    : q
-                      ? "Search results"
-                      : kind
-                        ? kind === "product"
-                          ? "Products nearby"
-                          : "Services nearby"
-                        : "Near you"}
+                  : q.trim()
+                    ? "Search results"
+                    : wide
+                      ? "All towns"
+                      : "Nearby listings"}
               </h2>
+              <div className="tabs">{nav}</div>
               <button
-                className={"saved " + (likes ? "active" : "")}
-                onClick={() => L(!likes)}
+                className="outline filter"
+                onClick={() => show("filters")}
               >
-                <Heart fill={likes ? "currentColor" : "none"} /> Saved
-                {saved.length ? " (" + saved.length + ")" : ""}
+                <SlidersHorizontal />
+                Filters
               </button>
               <label className="sort">
                 <ArrowUpDown />
@@ -828,16 +915,20 @@ function App() {
                 </select>
               </label>
             </div>
+            {!!applied.length && (
+              <div className="row chips">
+                {applied.map((v, i) => (
+                  <span key={i}>{v}</span>
+                ))}
+                <button onClick={() => filter("")}>
+                  Clear all <X />
+                </button>
+              </div>
+            )}
             <div className="grid">
               {results.map((o) => (
                 <article className="card" key={o.id}>
-                  <button
-                    className="open"
-                    onClick={() => {
-                      I(o.id);
-                      show("detail");
-                    }}
-                  >
+                  <button className="open" onClick={() => open(o)}>
                     <Picture x={o} />
                     <span className={"tag " + o.kind}>
                       {o.kind === "product" ? <Package /> : <Wrench />}
@@ -990,9 +1081,63 @@ function App() {
         <b>Puluwan.lk</b> Project Jeewanaloka{" "}
         <button onClick={() => go("/provider")}>Provider portal</button>
       </footer>
+      <nav className="dock" aria-label="Mobile shortcuts">
+        <button onClick={() => filter("")}>
+          <House />
+          Home
+        </button>
+        <button
+          onClick={() => {
+            if (!home) go("/");
+            show("directory");
+          }}
+        >
+          <LayoutGrid />
+          Categories
+        </button>
+        <button onClick={list}>
+          <Plus />
+          List for free
+        </button>
+        <button onClick={favorites}>
+          <Heart />
+          Saved
+        </button>
+        <button onClick={() => (u ? go(dash) : show("login"))}>
+          <UserRound />
+          Account
+        </button>
+      </nav>
       {modal && (
         <Popup close={close} key={modal}>
-          {modal === "town" ? (
+          {modal === "directory" ? (
+            <Directory {...{ icons, pick }} />
+          ) : modal === "filters" ? (
+            <FilterPanel
+              values={filters}
+              kind={kind}
+              town={town}
+              apply={(v) => {
+                F(v);
+                close();
+                requestAnimationFrame(jump);
+              }}
+            />
+          ) : modal === "switch" ? (
+            <>
+              <h2>List as a provider</h2>
+              <p>
+                You're signed in as a buyer. Sign out to use a provider account
+                or register a new one.
+              </p>
+              <button
+                className="primary"
+                onClick={() => run("logout", {}, () => show("provider"))}
+              >
+                Sign out and continue
+              </button>
+            </>
+          ) : modal === "town" ? (
             <Travel
               town={town}
               choose={(v) => {
@@ -1005,7 +1150,7 @@ function App() {
           ) : modal === "menu" ? (
             <>
               <h2>Menu</h2>
-              {nav}
+              <button onClick={list}>List for free</button>
               <button onClick={() => go("/provider")}>Provider portal</button>
             </>
           ) : modal === "edit" ? (
@@ -1027,6 +1172,9 @@ function App() {
               <h2>What do you offer?</h2>
               {choice("Product provider", "product", Package)}
               {choice("Service provider", "service", BriefcaseBusiness)}
+              <button onClick={() => show("login")}>
+                Already a provider? Sign in
+              </button>
             </>
           ) : (
             <>

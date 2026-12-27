@@ -30,7 +30,9 @@ try {
     return { p, click, fill };
   }
   const seller = await register("Product provider", 1280);
-  await seller.click("+ Add product");
+  await seller.p.goto(url);
+  await seller.p.locator("header .post").click();
+  await seller.p.selectOption("[name=subcategory]", "Fruit");
   for (const [k, v] of Object.entries({
     title: "Bananas",
     description: "Fresh",
@@ -44,6 +46,20 @@ try {
   await seller.p.waitForSelector(".grid article");
   const buyer = await register("Buyer", 390);
   await buyer.p.goto(url);
+  await buyer.click("View all");
+  await buyer.p.getByLabel("Search categories").fill("fruit");
+  await buyer.click("Fruit");
+  await buyer.p.locator(".card").waitFor();
+  await buyer.click("Filters");
+  await buyer.p.getByLabel("Max price").fill("400");
+  await buyer.click("Apply filters");
+  await buyer.click("No matches in this area");
+  await buyer.click("Clear all");
+  await buyer.p.locator('input[aria-label="Search"]').fill("bana");
+  await buyer.p.locator(".suggestions button").first().click();
+  await buyer.p.locator("dialog").getByText("Bananas").waitFor();
+  await buyer.p.getByLabel("Close", { exact: true }).click();
+  await buyer.click("Clear all");
   await buyer.click("Kelaniya");
   await buyer.click("Use my location");
   await buyer.p.getByText(/Location unavailable/).waitFor();

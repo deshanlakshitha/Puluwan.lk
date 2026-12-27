@@ -42,7 +42,7 @@ Node.js 24 runs Express. The server in server.mjs serves the site and mounts api
 ## How information moves
 
 - The browser requests public offers and the signed-in user’s workspace. The server checks the session and restricts private records to their participants.
-- src/catalog.js filters by text, category, type and coverage before ranking by town-centre distance. Review count breaks ties. Unknown distances sort last. Pickup requires travel to the seller. Delivery and service coverage use explicit towns.
+- src/discovery.jsx presents live matches and filters. src/catalog.js shares category rules with the API. Eligible listings sort by town distance, then review count. Unknown distances come last. Delivery and service coverage use explicit towns.
 - The server validates each change and writes to SQLite. BEGIN IMMEDIATE groups stock and order changes. A failed change rolls back. The browser reloads state after writes or when the window regains focus.
 - Sharp decodes supported photos and re-encodes them as WebP. The image route checks work-photo permissions on every request. People must check visible details before upload and approval.
 
@@ -58,7 +58,7 @@ The JSON model keeps pilot setup small. Full scans, synchronous password process
 
 Guests can open offers. Register presents Buyer and Provider, then separates sellers from service providers. The first listing form collects the relevant setup details. Sign-in resumes the buyer’s open offer or routes to the correct dashboard. A buyer visiting /provider sees an access message. The API checks permissions separately.
 
-Search supports 15 pilot towns. The browser discards device coordinates after choosing a town. Buyers can broaden an empty result to other towns, then change the selection before requesting an out-of-area service or delivery.
+Search supports 15 towns and 14 categories. Choose View all to find a subcategory. Filter by price, pickup, delivery or quote. Broaden an empty result to other towns. Change towns before requesting delivery or service outside the current area.
 
 ## Product orders, R06–R07
 
@@ -88,7 +88,7 @@ Send JSON to /api/v1 on the site origin. All commands use POST. Read state with 
 
 ## Listing and order commands
 
-- /offer creates an offer or edits one by id. Send title, description, category, town, areas, price, unit and files. Products add stock, pickup and delivery. Services add experience, duration, hours and phone. /toggle takes a listing id.
+- /offer creates or edits by id. Send title, description, category, town, areas, price, unit and files. An optional subcategory must belong to that category. Products add stock, pickup and delivery. Services add experience, duration, hours and phone. /toggle takes a listing id.
 - /request takes the offer id, displayed price and town. Products also require qty and method, either pickup or delivery. The response contains the order id. Keep this reference for later commands.
 - /accept, /decline, /cancel, /finish and /confirm take the order id. Service acceptance requires scope. /dispute requires issue. /review requires stars and text. /report flags a review using its order id.
 - /photo takes a confirmed job id and a files array with one image data URL. /approve and /withdraw take the order id and photo url. /portfolio/report takes a public photo url. GET /image/{key} returns permitted WebP bytes.
@@ -103,9 +103,9 @@ Define an OpenAPI specification, consistent error codes and retry keys before in
 
 Run T01–T05 with fictional data in two browsers. Confirm the rules in SCOPE.md, product contact details and launch languages. The pilot uses English.
 
-## Proposed discovery improvements
+## Marketplace discovery pilot
 
-Test an iGo.lk-inspired “List for free” shortcut, searchable categories and price or fulfilment filters. Keep emerald branding and nearest-first results. Check whether first-time visitors can find and publish offers unaided.
+The iGo.lk-inspired update adds List for free, searchable categories, instant matches and filters. Check whether first-time visitors can find and publish offers unaided. Assess messaging and verification after the web trial.
 
 ## 2. Prepare a controlled web trial
 
@@ -128,10 +128,7 @@ Once web workflows and API contracts are stable, use Expo with React Native for 
 
 ## Initial local pilot
 
-1. Read the four-page review draft. Mapped R01â€“R14 to access, search, product, service and reputation workflows. Recorded proposed rules for owner review.
-2. Built an emerald responsive marketplace with original village artwork and nine read-only example offers. Added separate buyer and provider workspaces.
-3. Implemented persistent accounts, listings, stock reservation, job agreements, photo consent and reviews. Added controls for ownership and allowed status changes.
-4. Tested the API and browser workflows below. Generated the editable guide and reusable agent prompt. Prepared GitHub checks. The website runs locally.
+The pilot implements R01–R14 with separate workspaces, stock reservations, service agreements, photo consent and reviews. The public repository deshanlakshitha/Puluwan.lk includes previews and automated checks. The website runs locally.
 
 ## Checks completed locally
 
@@ -145,10 +142,8 @@ Once web workflows and API contracts are stable, use Expo with React Native for 
 
 After each step, record what changed, the requirement IDs, tests run, remaining risks and next action. Update affected Markdown files and run npm run docs, npm run check and the relevant browser tests. Review Word edits before regenerating. Commit related files together.
 
-## Public source repository
+## Marketplace update, R01–R06 and R08
 
-Created deshanlakshitha/Puluwan.lk on GitHub. Added desktop and mobile previews, a setup guide and a diagram. The changes affect project documentation only. T01–T05 remain the regression checks. Public source access does not deploy the website.
+Added live search, category browsing, mobile shortcuts, List for free and filters. Tested subcategory validation, coverage, quotes and price limits. Chrome covered publishing, finding a listing and both transaction flows. Next, test with local users and confirm the pilot rules. The app remains deferred.
 
-Next, review the discovery proposal in the roadmap and confirm the pilot rules. The app remains deferred.
-
-Repository content reference acb369656d9e8e4a
+Repository content reference b06a50c109d9ceaf

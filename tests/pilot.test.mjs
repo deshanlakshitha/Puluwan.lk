@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import express from "express";
 import sharp from "sharp";
 import { api } from "../api.mjs";
-import { nearby } from "../src/catalog.js";
+import { nearby, matchesFilters } from "../src/catalog.js";
 const server = express().use(api(":memory:")).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 test.after(() => server.close());
@@ -50,6 +50,34 @@ const common = {
   pickup: true,
 };
 const request = { town: common.town, price: 100, method: "pickup", qty: 1 };
+test("Category, fulfilment and price filters preserve eligibility", async () => {
+  const item = {
+    ...common,
+    kind: "product",
+    delivery: true,
+    subcategory: "Vegetables",
+  };
+  assert.equal(
+    matchesFilters(
+      item,
+      { min: "100", max: "100", method: "Delivery" },
+      "Kelaniya",
+    ),
+    true,
+  );
+  assert.equal(matchesFilters(item, { method: "Delivery" }, "Galle"), false);
+  assert.equal(matchesFilters(item, { sub: "Fruit" }, "Kelaniya"), false);
+  const quote = { ...item, kind: "service", price: 0 };
+  assert.equal(matchesFilters(quote, { max: "150" }, "Kelaniya"), false);
+  assert.equal(
+    matchesFilters(quote, { method: "Request a quote" }, "Kelaniya"),
+    true,
+  );
+  await assert.rejects(
+    seller("offer", { ...common, category: "Garden", subcategory: "Phones" }),
+    /Invalid subcategory/,
+  );
+});
 test("T01 role and account isolation", async () => {
   await assert.rejects(buyer("offer", common));
   assert.equal((await pro("state")).user.role, "service");

@@ -9,7 +9,7 @@ Node.js 24 runs Express. The server in server.mjs serves the site and mounts api
 ## How information moves
 
 - The browser requests public offers and the signed-in user’s workspace. The server checks the session and restricts private records to their participants.
-- src/catalog.js filters by text, category, type and coverage before ranking by town-centre distance. Review count breaks ties. Unknown distances sort last. Pickup requires travel to the seller. Delivery and service coverage use explicit towns.
+- src/discovery.jsx presents live matches and filters. src/catalog.js shares category rules with the API. Eligible listings sort by town distance, then review count. Unknown distances come last. Delivery and service coverage use explicit towns.
 - The server validates each change and writes to SQLite. BEGIN IMMEDIATE groups stock and order changes. A failed change rolls back. The browser reloads state after writes or when the window regains focus.
 - Sharp decodes supported photos and re-encodes them as WebP. The image route checks work-photo permissions on every request. People must check visible details before upload and approval.
 

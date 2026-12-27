@@ -9,7 +9,7 @@ Send JSON to /api/v1 on the site origin. All commands use POST. Read state with 
 
 ## Listing and order commands
 
-- /offer creates an offer or edits one by id. Send title, description, category, town, areas, price, unit and files. Products add stock, pickup and delivery. Services add experience, duration, hours and phone. /toggle takes a listing id.
+- /offer creates or edits by id. Send title, description, category, town, areas, price, unit and files. An optional subcategory must belong to that category. Products add stock, pickup and delivery. Services add experience, duration, hours and phone. /toggle takes a listing id.
 - /request takes the offer id, displayed price and town. Products also require qty and method, either pickup or delivery. The response contains the order id. Keep this reference for later commands.
 - /accept, /decline, /cancel, /finish and /confirm take the order id. Service acceptance requires scope. /dispute requires issue. /review requires stars and text. /report flags a review using its order id.
 - /photo takes a confirmed job id and a files array with one image data URL. /approve and /withdraw take the order id and photo url. /portfolio/report takes a public photo url. GET /image/{key} returns permitted WebP bytes.

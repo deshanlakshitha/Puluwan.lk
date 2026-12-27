@@ -4,9 +4,9 @@
 
 Run T01–T05 with fictional data in two browsers. Confirm the rules in SCOPE.md, product contact details and launch languages. The pilot uses English.
 
-## Proposed discovery improvements
+## Marketplace discovery pilot
 
-Test an iGo.lk-inspired “List for free” shortcut, searchable categories and price or fulfilment filters. Keep emerald branding and nearest-first results. Check whether first-time visitors can find and publish offers unaided.
+The iGo.lk-inspired update adds List for free, searchable categories, instant matches and filters. Check whether first-time visitors can find and publish offers unaided. Assess messaging and verification after the web trial.
 
 ## 2. Prepare a controlled web trial
 
