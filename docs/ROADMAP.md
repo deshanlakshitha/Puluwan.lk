@@ -2,7 +2,11 @@
 
 ## 1. Review the local pilot
 
-Start with two browsers, a buyer and a provider. Run T01–T05 with fictional data. Collect decisions on accounts, payment, coverage, call consent, stalled jobs and reviews. Confirm the contact method for product fulfilment and the languages required at launch. Keep English as the pilot language.
+Run T01–T05 with fictional data in two browsers. Confirm the rules in SCOPE.md, product contact details and launch languages. The pilot uses English.
+
+## Proposed discovery improvements
+
+Test an iGo.lk-inspired “List for free” shortcut, searchable categories and price or fulfilment filters. Keep emerald branding and nearest-first results. Check whether first-time visitors can find and publish offers unaided.
 
 ## 2. Prepare a controlled web trial
 
@@ -20,3 +24,4 @@ Publish only after the owner approves the domain, hosting, operating costs and s
 ## 4. Build the app later
 
 Once web workflows and API contracts are stable, use Expo with React Native for Android and iOS. Share validated data types and business-rule tests. Build native screens for search, calls, confirmations and photo consent. Add secure sign-in storage, push opt-in and safe retries. Require web and app orders to show the same stock, reference and review eligibility.
+

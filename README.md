@@ -1,8 +1,56 @@
+<div align="center">
+
+<img src="public/pin.svg" width="60" alt="Puluwan.lk location pin" />
+
 # Puluwan.lk
 
-Emerald-green local marketplace pilot for Project Jeewanaloka. Built from the four-page Puluwan.lk Website Requirements v1.0 review draft. The mobile app is planned for later.
+**Find local products and hire nearby service providers in Sri Lanka.**
+
+Project Jeewanaloka · Leo Club of University of Kelaniya
+
+[![Verify marketplace](https://github.com/deshanlakshitha/Puluwan.lk/actions/workflows/verify.yml/badge.svg)](https://github.com/deshanlakshitha/Puluwan.lk/actions/workflows/verify.yml)
+![React](https://img.shields.io/badge/React-19-00694e?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24-00845f?logo=nodedotjs&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-local_pilot-00694e?logo=sqlite&logoColor=white)
+
+[Quick start](#run-on-your-computer) · [Architecture](docs/ARCHITECTURE.md) · [Workflows](docs/WORKFLOWS.md) · [Roadmap](docs/ROADMAP.md) · [Word guide](docs/Puluwan-Guide.docx)
+
+<img src="docs/images/desktop.png" width="100%" alt="Puluwan.lk desktop pilot showing location search, categories and nearby offers in Kelaniya" />
+
+</div>
+
+## What you can try
+
+<img align="right" src="docs/images/mobile.png" width="180" alt="Mobile marketplace preview" />
+
+**Buyers** can browse without signing in, choose a town, save favourites and compare nearby offers. Confirm a purchase or completed job to unlock a review.
+
+**Product providers** can preview listings, manage availability and reserve stock when accepting an order. Both parties use the same reference until receipt.
+
+**Service providers** can record the agreed scope after a call, mark work finished and request permission to show completed work in their portfolio.
+
+**Project status** — Local pilot with 15 towns and fictional examples. Registration and publishing are free. Payment happens directly between participants. Mobile apps are planned after web validation.
+
+<br clear="right" />
+
+## How the pieces fit
+
+```mermaid
+flowchart LR
+  A[React website] --> B[Express API v1]
+  B --> C[(SQLite)]
+  B --> D[Sharp photo processing]
+  E[Planned mobile app] -.-> B
+```
 
 ## Run on your computer
+
+Clone the project first.
+
+```sh
+git clone https://github.com/deshanlakshitha/Puluwan.lk.git
+cd Puluwan.lk
+```
 
 Use Node 24.12+ on the 24.x line. Run these commands in this directory.
 
@@ -30,13 +78,8 @@ For an optimized local preview, stop the development server and run `npm run bui
 
 Install Python 3.11+ and run `python -m pip install -r requirements.txt` once. Update the Markdown sources listed above, then run `npm run docs` and `npm run check`. Save direct Word edits separately and reconcile them into Markdown before regeneration. To test the browser workflow, run `npx playwright install chromium` once, then `npm run browser` after building. Set CHROME=1 to use installed Chrome instead.
 
-## First GitHub push
+## Repository workflow
 
-Create an empty private GitHub repository without a README, license or initial commit. Review the tracked files with `git ls-files`. Replace OWNER and REPOSITORY below with your actual destination.
+Create a branch from main, record the relevant R01–R14 requirements in your pull request and review the [automated checks](https://github.com/deshanlakshitha/Puluwan.lk/actions). The workflow tests the API, builds the website, checks documentation and exercises both marketplace flows in Chromium. It does not deploy the website.
 
-```sh
-git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin main
-```
-
-If origin already exists, verify it with `git remote -v` before pushing. No hosting or domain changes are made by CI. Keep the original PDF, secrets, databases and user photos out of commits. Original generated sample photos and village artwork are included in public/. No real provider endorsements are implied.
+Keep the original PDF, secrets, databases and user uploads outside Git. The generated sample photos and village artwork in public/ illustrate the pilot. No real provider endorsements are implied.

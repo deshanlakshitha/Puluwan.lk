@@ -101,7 +101,11 @@ Define an OpenAPI specification, consistent error codes and retry keys before in
 
 ## 1. Review the local pilot
 
-Start with two browsers, a buyer and a provider. Run T01–T05 with fictional data. Collect decisions on accounts, payment, coverage, call consent, stalled jobs and reviews. Confirm the contact method for product fulfilment and the languages required at launch. Keep English as the pilot language.
+Run T01–T05 with fictional data in two browsers. Confirm the rules in SCOPE.md, product contact details and launch languages. The pilot uses English.
+
+## Proposed discovery improvements
+
+Test an iGo.lk-inspired “List for free” shortcut, searchable categories and price or fulfilment filters. Keep emerald branding and nearest-first results. Check whether first-time visitors can find and publish offers unaided.
 
 ## 2. Prepare a controlled web trial
 
@@ -124,10 +128,10 @@ Once web workflows and API contracts are stable, use Expo with React Native for 
 
 ## Initial local pilot
 
-1. Read the four-page review draft. Mapped R01–R14 to access, search, product, service and reputation workflows. Recorded proposed rules for owner review.
+1. Read the four-page review draft. Mapped R01â€“R14 to access, search, product, service and reputation workflows. Recorded proposed rules for owner review.
 2. Built an emerald responsive marketplace with original village artwork and nine read-only example offers. Added separate buyer and provider workspaces.
 3. Implemented persistent accounts, listings, stock reservation, job agreements, photo consent and reviews. Added controls for ownership and allowed status changes.
-4. Tested the API and browser workflows below. Generated the editable guide and reusable agent prompt. Prepared GitHub checks. The repository is local and no deployment has been made.
+4. Tested the API and browser workflows below. Generated the editable guide and reusable agent prompt. Prepared GitHub checks. The website runs locally.
 
 ## Checks completed locally
 
@@ -141,6 +145,10 @@ Once web workflows and API contracts are stable, use Expo with React Native for 
 
 After each step, record what changed, the requirement IDs, tests run, remaining risks and next action. Update affected Markdown files and run npm run docs, npm run check and the relevant browser tests. Review Word edits before regenerating. Commit related files together.
 
-The next milestone is an owner review followed by a controlled web trial. GitHub publication needs the intended repository destination. The native app remains deferred.
+## Public source repository
+
+Created deshanlakshitha/Puluwan.lk on GitHub. Added desktop and mobile previews, a setup guide and a diagram. The changes affect project documentation only. T01–T05 remain the regression checks. Public source access does not deploy the website.
+
+Next, review the discovery proposal in the roadmap and confirm the pilot rules. The app remains deferred.
 
 Repository content reference acb369656d9e8e4a
