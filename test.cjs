@@ -1,0 +1,52 @@
+const {chromium}=require('playwright'),{spawn}=require('node:child_process'),assert=require('node:assert')
+const server=spawn(process.execPath,['server.js','--production'],{env:{...process.env,DB_PATH:':memory:',PORT:5188}})
+server.stderr.pipe(process.stderr)
+server.stdout.once('data',async()=>{
+ const browser=await chromium.launch({channel:'msedge'})
+ try{
+ const create=async name=>{
+ const p=await browser.newPage()
+ p.setDefaultTimeout(3500)
+ p.on('pageerror',e=>{throw e})
+ await p.goto('http://127.0.0.1:5188')
+ await p.waitForSelector('article')
+ await p.click('.actions [data-go=account]');await p.click('[data-go=register]')
+ await p.fill('[name=name]',name);await p.fill('[name=email]',name+'@example.com');await p.fill('[name=password]','password123');await p.click('#register button')
+ await p.waitForSelector('dialog',{state:'hidden'})
+ return p
+ }
+ const a=await create('Seller')
+ await a.click('.actions [data-go=post]')
+ await a.fill('[name=title]','Test listing')
+ await a.fill('[name=city]','Galle')
+ await a.fill('[name=price]','9900')
+ await a.fill('textarea','Description')
+ await a.setInputFiles('[type=file]','public/32.jpg')
+ await a.click('#post button')
+ await a.waitForURL('**/#mine')
+ const b=await create('Buyer')
+ await b.click('[data-ad="1"]');await b.click('[data-chat]')
+ await b.fill('[name=body]','Available?');await b.click('#message button')
+ await b.waitForSelector('#messages p')
+ await a.reload();await a.click('footer [data-go=chat]');await a.click('[data-chat]')
+ assert.match(await a.innerText('#messages'),/Available/)
+ await a.fill('[name=body]','Yes');await a.click('#message button')
+ await a.waitForSelector('#messages p:nth-child(2)')
+ await b.click('[data-go=close]')
+ await b.fill('.hero input','Porsche');await b.press('.hero input','Enter')
+ await b.waitForSelector('.grid article')
+ assert.equal(await b.locator('.grid article').count(),1)
+ await b.click('.grid .save');await b.click('nav [data-go=saved]')
+ await b.waitForURL('**/#saved')
+ await b.click('.back')
+ await b.waitForSelector('.hero')
+ for(const width of [1440,1280,1150,1024,768,390,360,320]){
+ await b.setViewportSize({width,height:844})
+ await b.waitForTimeout(150)
+ console.log(width,await b.evaluate(()=>[document.body.scrollWidth,document.querySelector('.actions').getBoundingClientRect().right,document.querySelector('#categories button').getBoundingClientRect().x]))
+ assert.equal(await b.evaluate(()=>document.body.scrollWidth),width)
+ }
+ console.log('Passed')
+ }finally{await browser.close();server.kill()}
+})
+

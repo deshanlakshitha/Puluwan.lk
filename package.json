@@ -1,0 +1,24 @@
+{
+  "name": "puluwan",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js --production",
+    "build": "vite build",
+    "test": "npm run build && node test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "express": "^5.3.0",
+    "lucide": "^1.96.0"
+  }
+}
