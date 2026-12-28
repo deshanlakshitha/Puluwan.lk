@@ -65,6 +65,11 @@ For an optimized local preview, stop the development server and run `npm run bui
 
 ## Project files
 
+The v0.0 branch includes two editable hosting estimates. Both describe proposed services. The running pilot still uses local SQLite.
+
+- [Free pilot plan](docs/Puluwan-Free-Plan.docx)
+- [Paid hosting plan](docs/Puluwan-Paid-Plan.docx)
+
 - [Editable Word guide](docs/Puluwan-Guide.docx)
 - [Copyable agent prompt](AGENT_PROMPT.md) and [working agreement](AGENTS.md)
 - [Scope and open decisions](docs/SCOPE.md)

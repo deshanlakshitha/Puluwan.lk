@@ -14,8 +14,12 @@ The pilot implements R01–R14 with separate workspaces, stock reservations, ser
 
 ## How to keep the files current
 
-After each step, record what changed, the requirement IDs, tests run, remaining risks and next action. Update affected Markdown files and run npm run docs, npm run check and the relevant browser tests. Review Word edits before regenerating. Commit related files together.
+Record changes, IDs, tests, risks and next steps. Reconcile Word edits, update Markdown, run npm run docs and npm run check, then commit together.
 
 ## Marketplace update, R01–R06 and R08
 
 Added live search, category browsing, mobile shortcuts, List for free and filters. Tested subcategory validation, coverage, quotes and price limits. Chrome covered publishing, finding a listing and both transaction flows. Next, test with local users and confirm the pilot rules. The app remains deferred.
+
+## v0.0 hosting plans
+
+Added editable free and paid plans in docs. No R01–R14 behaviour changed. The build, automated tests and guide checks passed. Compare quotas and backup costs before choosing a host. No deployment was made.
