@@ -1,17 +1,23 @@
-# Puluwan.LK marketplace
+# Puluwan.LK v0.0.1
 
-Standalone emerald marketplace prototype for local review. This branch has its own history, separate from the existing Puluwan.lk pilot.
+This branch combines the emerald marketplace design from v0.0.0 with the buyer and provider workflows from main.
 
 ## Run locally
 
 Use Node.js 24.12 or newer. Run `npm ci`, then `npm run dev` and open http://127.0.0.1:5173/.
 
-Run `npm test` with Microsoft Edge installed to build and check the main flows using a temporary in-memory database. For a local production preview, run `npm run build` followed by `npm start`.
+- Choose a town, search listings, filter by category, price or fulfilment, and save favourites.
+- Register a product or service provider to publish listings and manage stock or jobs.
+- Use a separate buyer account to message a provider, order products, request service and confirm completion. Confirmed transactions unlock reviews. Portfolio photos require buyer consent.
 
-The app stores accounts, ads and messages in `.puluwan.sqlite` in your home directory. Saved ads use browser storage. Sample listings are for demonstration only.
+## Verification
 
-The skyline and category images come from igo.lk and listing photos come from Unsplash. Confirm usage rights or replace the images before launching.
+Run `npm run check` for API tests and the production build. Then run `npm run browser` with Playwright Chromium installed. For Microsoft Edge in PowerShell use `$env:EDGE=1; npm run browser`.
 
-## Desktop preview
+## Data and preview
 
-![Puluwan.LK homepage](Puluwan-LK-full-page.png)
+The local pilot uses a new database at `.local/puluwan.sqlite`. It does not import the earlier prototype's accounts or listings. Saved ads use browser storage. Development includes fictional examples for browsing. Use `npm run build` and `npm start` for a local production preview without examples. Payments are handled directly by participants.
+
+The skyline and category images come from igo.lk. Some listing photos come from Unsplash. Confirm image permissions before launch.
+
+![Puluwan.LK desktop preview](Puluwan-LK-full-page.png)
